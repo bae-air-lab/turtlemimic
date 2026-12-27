@@ -51,7 +51,7 @@ footer{margin-top:80px;padding-top:24px;padding-bottom:60px;border-top:1px solid
 <p class="sub">Play, slow, pause, and rewind with one whole-body humanoid policy</p>
 <p class="who">Kapalik Khanal, Fan Wu, Biswash Khatiwada, Stephen Afrifa, Ramesh Bahadur Bist*</p>
 <p class="where">Department of Biological and Agricultural Engineering, North Carolina State University<br>*Corresponding author: <a href="mailto:rbbist@ncsu.edu">rbbist@ncsu.edu</a></p>
-<nav><a class="go" href="try/index.html" data-try>Try it yourself</a> <span>Paper soon</span> <span>Code soon</span> <a href="#robot">Real robot</a> <a href="#videos">Videos</a></nav>
+<nav><a class="go" href="try/index.html" data-try>Try it yourself</a> <span>Paper soon</span> <span>Code soon</span></nav>
 <div class="hero"><video class=dark src="media/hero.mp4?v=eedee4a0" poster="media/hero.jpg?v=175ca306" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="A simulated humanoid robot walks at normal speed, then four times slower, stops on one foot in the middle of a step while the camera moves around it, and walks backwards"></video></div>
 <p class="key">One policy, one recorded walk that it has never seen, and a knob that is turned while the robot moves. The line drops from the middle of the robot&rsquo;s weight: at normal speed it falls beside the standing foot, in slow motion it falls on the foot. Physics simulation.</p>
 <p class="time"><b>Real time.</b>The videos on this page run in real time. Where it says &ldquo;2&times;&rdquo;, &ldquo;4&times;&rdquo; or &ldquo;8&times; slower&rdquo;, the robot itself moves that much slower. The video is never slowed down. Only the one-minute stop further down is sped up.</p>
@@ -171,7 +171,7 @@ if (location.protocol === 'file:' || /^(localhost|127[.])/.test(location.hostnam
   const look = () => {
     if (box && box.open) return;      // not while somebody drives the robot
     const s = document.createElement('script'); s.src = 'version.js?' + Date.now(); s.onerror = () => s.remove();
-    s.onload = () => { s.remove(); if (!window.site) return; if (site.stamp !== 'b89957e50f' && keep.last !== site.stamp) { try { keep.setItem('y', scrollY); keep.setItem('last', site.stamp); location.reload(); } catch (e) {} } const b = document.getElementById('status'); if (b) b.textContent = site.status ? ' ' + site.status : ''; };
+    s.onload = () => { s.remove(); if (!window.site) return; if (site.stamp !== '599cddd4aa' && keep.last !== site.stamp) { try { keep.setItem('y', scrollY); keep.setItem('last', site.stamp); location.reload(); } catch (e) {} } const b = document.getElementById('status'); if (b) b.textContent = site.status ? ' ' + site.status : ''; };
     document.head.append(s);
   };
   look(); setInterval(look, 10000);
