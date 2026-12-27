@@ -7,7 +7,7 @@
 <meta name="description" content="One policy that plays, slows down, pauses and rewinds whole-body motion on a humanoid robot, also in the middle of a step.">
 <meta property="og:title" content="TurtleMimic">
 <meta property="og:description" content="One humanoid policy with a tempo knob: play, slow motion, pause and rewind, also in the middle of a step.">
-<meta property="og:image" content="https://bae-air-lab.github.io/turtlemimic/media/1_tempo_knob.jpg">
+<meta property="og:image" content="https://bae-air-lab.github.io/turtlemimic/media/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%231f6fd1'%3E%3Ccircle cx='26.500' cy='15' r='4'/%3E%3Crect x='6' y='19' width='5' height='7' rx='2.500'/%3E%3Crect x='17' y='19' width='5' height='7' rx='2.500'/%3E%3C/g%3E%3Cpath d='M3 20a11 11 0 0 1 22 0z' fill='%2316202b'/%3E%3C/svg%3E">
 <style>
 :root{--ink:#16202b;--soft:#5a6672;--line:#dfe4ea;--pale:#f4f6f9;--blue:#1f6fd1;--w:1080px}
@@ -23,8 +23,10 @@ nav a:hover,nav a:focus-visible{background:var(--blue)}nav a.go{background:var(-
 h2{font-size:clamp(25px,3.4vw,34px);line-height:1.2;letter-spacing:-.015em;margin:76px 0 14px}
 h3{font-size:19px;margin:12px 0 3px}p{margin:0 0 16px}.lead{font-size:20px;line-height:1.55;max-width:830px}
 a{color:var(--blue)}video,img{display:block;width:100%;height:auto;border-radius:10px}
-video{background:#eef1f5;border:1px solid var(--line)}.hero{margin:34px 0 0}
-.key{text-align:center;color:var(--soft);font-size:15px;margin:12px 0 0}
+video{background:#eef1f5;border:1px solid var(--line)}video.bare{background:#fff;border:0;border-radius:0;cursor:pointer}.hero{margin:34px 0 0}
+video.dark{background:#1b2331;border:0;border-radius:14px;cursor:pointer}.time{max-width:860px;margin:20px auto 0;padding:13px 20px;border-radius:14px;background:#e4eefa;font-size:16.5px;line-height:1.5;text-align:left}.time b{display:inline-block;margin-right:8px;color:var(--blue)}
+h3.big{font-size:23px;letter-spacing:-.01em;margin-bottom:6px}
+.key{text-align:center;color:var(--soft);font-size:15px;margin:12px 0 0}.gap{margin-top:34px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:44px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .tiles div{padding:20px 18px;border-left:1px solid var(--line)}.tiles div:first-child{border-left:0}
 .tiles strong{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em}.tiles span{display:block;margin-top:6px;font-size:14.5px;line-height:1.4;color:var(--soft)}
@@ -49,16 +51,36 @@ footer{margin-top:80px;padding-top:24px;padding-bottom:60px;border-top:1px solid
 <p class="sub">Play, slow, pause, and rewind with one whole-body humanoid policy</p>
 <p class="who">Kapalik Khanal, Fan Wu, Biswash Khatiwada, Stephen Afrifa, Ramesh Bahadur Bist*</p>
 <p class="where">Department of Biological and Agricultural Engineering, North Carolina State University<br>*Corresponding author: <a href="mailto:rbbist@ncsu.edu">rbbist@ncsu.edu</a></p>
-<nav><a class="go" href="try/index.html" data-try>Try it yourself</a> <a href="media/turtlemimic.pdf?v=1d40b5ae">Paper (PDF)</a> <span>arXiv soon</span> <span>Code soon</span> <a href="#videos">Videos</a></nav>
-<div class="hero"><video src="media/1_tempo_knob.mp4?v=0cdd1d6c" poster="media/1_tempo_knob.jpg?v=60d07f2f" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A simulated humanoid robot plays, slows down, pauses and rewinds a walk while a knob turns"></video></div>
-<p class="key">One policy, one recorded walk that it has never seen, and a knob that is turned while the robot moves. Everything on this page is physics simulation.</p>
+<nav><a class="go" href="try/index.html" data-try>Try it yourself</a> <span>Paper soon</span> <span>Code soon</span> <a href="#robot">Real robot</a> <a href="#videos">Videos</a></nav>
+<div class="hero"><video class=dark src="media/hero.mp4?v=eedee4a0" poster="media/hero.jpg?v=175ca306" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="A simulated humanoid robot walks at normal speed, then four times slower, stops on one foot in the middle of a step while the camera moves around it, and walks backwards"></video></div>
+<p class="key">One policy, one recorded walk that it has never seen, and a knob that is turned while the robot moves. The line drops from the middle of the robot&rsquo;s weight: at normal speed it falls beside the standing foot, in slow motion it falls on the foot. Physics simulation.</p>
+<p class="time"><b>Real time.</b>The videos on this page run in real time. Where it says &ldquo;2&times;&rdquo;, &ldquo;4&times;&rdquo; or &ldquo;8&times; slower&rdquo;, the robot itself moves that much slower. The video is never slowed down. Only the one-minute stop further down is sped up.</p>
 </header>
 <main>
-<section class="tiles"><div><strong>99.4 %</strong><span>of the steps are clean at 4&times; slow motion: one foot stays in the air, the other one in its place (SONIC: 19.2 %, GMT: 13.6 %)</span></div><div><strong>60 s</strong><span>on one foot in the middle of a step, in every test walk</span></div><div><strong>0.10 m/s</strong><span>landing speed of the feet at 8&times; slow motion; 0.42 m/s at normal speed</span></div><div><strong>5.0 h</strong><span>of training on one laptop GPU for one policy that does all of this</span></div></section>
+<section class="tiles"><div><strong>99.5 %</strong><span>of the steps are clean at 4&times; slow motion: one foot stays in the air, the other one in its place (SONIC: 19.2 %, GMT: 13.6 %)</span></div><div><strong>60 s</strong><span>on one foot in the middle of a step, in every test walk</span></div><div><strong>0.11 m/s</strong><span>landing speed of the feet at 8&times; slow motion; 0.43 m/s at normal speed</span></div><div><strong>5.0 h</strong><span>of training on one laptop GPU for one policy that does all of this</span></div></section>
+<p class="key">These four numbers come from physics simulation.</p>
 
 <h2>A robot with a tempo knob</h2>
-<p class="lead">People slow down without thinking about it: next to a sleeping child, on a dark staircase, or to show a movement to somebody. Humanoid robots cannot do this yet. Their controllers replay recorded human motion at the speed at which it was recorded.</p>
+<p class="lead">People slow down without thinking about it: next to a sleeping child, on a dark staircase, or to show a movement to somebody. Humanoid robots can hardly do this yet. Their controllers usually replay recorded human motion at, or close to, the speed at which it was recorded.</p>
 <p class="lead">TurtleMimic plays a motion at normal speed, up to 8&times; slower, holds it in the middle of a step, and runs it backwards. The tempo can change at any moment.</p>
+
+<h2 id="robot">On the real robot</h2>
+<p class="lead">The policy learns only in simulation and then steers a Unitree G1 without any further training. In these films, the robot and the simulation start every scene in the same place and get the same motion and the same turns of the knob. The simulation is MuJoCo, seen from where the real camera stood. Nothing corrects it during a scene, and the two robots never drift more than about 15 cm apart.</p>
+<video class=bare src="media/real_walk.mp4?v=5a15ac61" poster="media/real_walk.jpg?v=c632575d" width="1920" height="1258" muted loop playsinline controls preload="none" aria-label="The real robot and its simulation walk at normal speed, two, four and eight times slower, stop in the middle of a step, and walk backwards in time"></video>
+<p class="key">Walking by joystick, in real time: normal speed, then the robot moves 2&times;, 4&times; and 8&times; slower, stops in the middle of a step, and goes backwards. It stands on its own; the cable only carries data.</p>
+<div class="gap"><video class=bare src="media/real_squat.mp4?v=356dcd77" poster="media/real_squat.jpg?v=03271631" width="1920" height="1258" muted loop playsinline controls preload="none" aria-label="The real robot and its simulation squat and lean forward"></video></div>
+<p class="key">The same policy squats and leans forward, also by joystick.</p>
+<h3 class="gap big">One dance, six short films</h3>
+<p>The robot dances a recorded motion while somebody turns the knob. All six films run in real time; only the robot slows down.</p>
+<div class="two">
+<article><video class=bare src="media/dance_play.mp4?v=c407df18" poster="media/dance_play.jpg?v=192c0e26" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Normal speed: the real robot and its simulation dance"></video><h3>Normal speed</h3><p>The dance as it was recorded.</p></article>
+<article><video class=bare src="media/dance_slow.mp4?v=938ab439" poster="media/dance_slow.jpg?v=a5785538" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="The robot moves 4× slower: the real robot and its simulation dance"></video><h3>The robot moves 4&times; slower</h3><p>Ten seconds for two and a half seconds of the dance.</p></article>
+<article><video class=bare src="media/dance_rewind.mp4?v=c4adca20" poster="media/dance_rewind.jpg?v=78d5f9a5" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Backwards: the real robot and its simulation dance"></video><h3>Backwards</h3><p>The robot dances backwards, 2&times; slower.</p></article>
+<article><video class=bare src="media/dance_pause.mp4?v=b45c8896" poster="media/dance_pause.jpg?v=401a8204" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Pause: the real robot and its simulation dance"></video><h3>Pause</h3><p>It stops in the middle of a movement, on one foot, and goes on.</p></article>
+<article><video class=bare src="media/dance_one_foot.mp4?v=76a58002" poster="media/dance_one_foot.jpg?v=3839a57d" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Backwards, 8× slower: the real robot and its simulation dance"></video><h3>Backwards, 8&times; slower</h3><p>The leg swings out and comes back in slow motion.</p></article>
+<article><video class=bare src="media/dance_one_take.mp4?v=e6ed8f58" poster="media/dance_one_take.jpg?v=aa9555c9" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Rewind, play, pause: the real robot and its simulation dance"></video><h3>Rewind, play, pause</h3><p>Three settings of the knob in one take.</p></article>
+</div>
+<p class="gap">On its first day, the robot ran for 54 minutes with our policies and never fell. Slow motion is harder for it than for the simulation: in most slow steps, the raised foot still taps the floor for a moment. The policy in these films was trained like the one in the table below, only with more friction in the joints.</p>
 
 <h2 id="yourself">Try it yourself</h2>
 <p class="lead">The simulated robot also runs here, in your browser. Walk, squat and lean with the keyboard or with the buttons on the screen. Then slow it down, stop it in the middle of a step, rewind, and replay everything you did.</p>
@@ -69,43 +91,45 @@ footer{margin-top:80px;padding-top:24px;padding-bottom:60px;border-top:1px solid
 <div><h2>Slow motion is another motion</h2>
 <p>Playing a recording more slowly is not enough, because gravity does not slow down. In a normal step the body passes beside the standing foot and is carried by its own motion, like a bicycle in a turn. Without that motion it has to be above the foot.</p>
 <p>We measured how far the body has to move in 3,125 recorded steps: 4.8 cm at 2&times; slower and 6.7 cm at 4&times;. Beyond that it hardly changes. A stop in the middle of a step is just the end of this curve.</p></div>
-<div class="fig"><img src="media/physics.png?v=57f4b63b" width="1380" height="761" alt="Left: one step seen from above, the path of the body in the recording and the balanced paths for slower tempos. Right: the shift of the body grows with the slowdown and levels off at about 7 cm." loading="lazy"></div>
+<div class="fig"><img src="media/physics.png?v=dce13876" width="1380" height="688" alt="Left: one step seen from above, the path of the body in the recording and the balanced paths for slower tempos. Right: the shift of the body grows with the slowdown and levels off at about 7 cm." loading="lazy"></div>
 </section>
 
-<h2 id="videos">Videos</h2>
-<section class="two">
-<article><video src="media/2_same_walk_four_tempos.mp4?v=36fb7e11" poster="media/2_same_walk_four_tempos.jpg?v=f0ee3fe4" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The same walk at four tempos"></video><h3>The same walk at four tempos</h3><p>One policy, one recorded walk. The policy is not told the tempo: it only sees where the motion goes in the next 0.2 seconds.</p></article>
-<article><video src="media/7_comparison_4x_slower.mp4?v=f1f0e783" poster="media/7_comparison_4x_slower.jpg?v=ad0b5295" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The same walk, four times slower"></video><h3>The same walk, four times slower</h3><p>Left: TurtleMimic on a recording that is only played slower. Middle: SONIC on our rebuilt motion. Right: TurtleMimic on the rebuilt motion. The red number counts how often a foot touches the floor while it should be in the air.</p></article>
-<article><video src="media/3_one_minute_on_one_foot.mp4?v=71b6d0c5" poster="media/3_one_minute_on_one_foot.jpg?v=c5a88e42" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Stopped in the middle of a step"></video><h3>Stopped in the middle of a step</h3><p>The motion stops with one foot in the air, for a whole minute. TurtleMimic stands still through it in every test walk, SONIC and GMT in none: they put the other foot down or hop away.</p></article>
-<article><video src="media/4_rewind.mp4?v=6bb34c48" poster="media/4_rewind.jpg?v=5eef93c2" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Backwards"></video><h3>Backwards</h3><p>Run backwards, a balanced motion passes the same places with the same accelerations. So it needs the same balance, and rewinding costs nothing.</p></article>
-<article><video src="media/5_unseen_motions.mp4?v=583ecf7b" poster="media/5_unseen_motions.jpg?v=ad77775e" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Dances, stopped on one foot"></video><h3>Dances, stopped on one foot</h3><p>Dances that were kept out of the training, under the knob. Each one is paused where a foot is highest, then runs backwards.</p></article>
-<article><video src="media/6_joystick.mp4?v=60fc701e" poster="media/6_joystick.jpg?v=5cf04c49" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Walking by joystick"></video><h3>Walking by joystick</h3><p>The knob also works for free walking. A planner makes the steps while the robot moves, and stops, slows down or goes back when the knob says so.</p></article>
-<article><video src="media/8_pushes.mp4?v=c26b1f00" poster="media/8_pushes.jpg?v=a778e10c" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Pushes"></video><h3>Pushes</h3><p>A push of 0.5 m/s every two seconds, in slow motion and while standing on one foot.</p></article>
-<article><video src="media/9_quiet_steps.mp4?v=9f9b4aa1" poster="media/9_quiet_steps.jpg?v=9bf81004" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Quiet steps"></video><h3>Quiet steps</h3><p>Both robots walk at 0.1 m/s. The usual kind of walking policy, in its quietest setting, takes 160 steps per minute that land at 0.64 m/s, TurtleMimic 23 steps that land at 0.09 m/s.</p></article>
+<h2 id="videos">More videos, in simulation</h2>
+<video src="media/1_tempo_knob.mp4?v=990a150a" poster="media/1_tempo_knob.jpg?v=6f2f6756" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A simulated humanoid robot plays, slows down, pauses and rewinds a walk while a knob turns"></video>
+<p class="key">Another walk that the policy has never seen, and a knob that is turned while the robot moves.</p>
+<section class="two gap">
+<article><video src="media/2_same_walk_four_tempos.mp4?v=c134d894" poster="media/2_same_walk_four_tempos.jpg?v=995219c1" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The same walk at four tempos"></video><h3>The same walk at four tempos</h3><p>One policy, one recorded walk. The policy is not told the tempo: it only sees where the motion goes in the next 0.2 seconds.</p></article>
+<article><video src="media/7_comparison_4x_slower.mp4?v=0061faf8" poster="media/7_comparison_4x_slower.jpg?v=67465d66" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="The same walk, four times slower"></video><h3>The same walk, four times slower</h3><p>Left: TurtleMimic on a recording that is only played slower. Middle: SONIC on our rebuilt motion. Right: TurtleMimic on the rebuilt motion. The red number counts how often a foot touches the floor while it should be in the air.</p></article>
+<article><video src="media/3_one_minute_on_one_foot.mp4?v=9e3164c9" poster="media/3_one_minute_on_one_foot.jpg?v=d28e18ba" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Stopped in the middle of a step"></video><h3>Stopped in the middle of a step</h3><p>The motion stops with one foot in the air, for a whole minute. TurtleMimic stands still through it in every test walk, SONIC and GMT in none: they put the other foot down or hop away.</p></article>
+<article><video src="media/4_rewind.mp4?v=541eeb3e" poster="media/4_rewind.jpg?v=a5442bba" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Backwards"></video><h3>Backwards</h3><p>Run backwards, a balanced motion passes the same places with the same accelerations. So it needs the same balance, and rewinding costs nothing.</p></article>
+<article><video src="media/5_unseen_motions.mp4?v=267a6275" poster="media/5_unseen_motions.jpg?v=e54c667f" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Dances, stopped on one foot"></video><h3>Dances, stopped on one foot</h3><p>Dances that were kept out of the training, under the knob. Each one is paused where a foot is highest, then runs backwards.</p></article>
+<article><video src="media/6_joystick.mp4?v=1bf5569c" poster="media/6_joystick.jpg?v=2b48c29f" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Walking by joystick"></video><h3>Walking by joystick</h3><p>The knob also works for free walking. A planner makes the steps while the robot moves, and stops, slows down or goes back when the knob says so.</p></article>
+<article><video src="media/8_pushes.mp4?v=a552e3ac" poster="media/8_pushes.jpg?v=dc8ecb40" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Pushes"></video><h3>Pushes</h3><p>A push of 0.5 m/s every two seconds, in slow motion and while standing on one foot.</p></article>
+<article><video src="media/9_quiet_steps.mp4?v=3e4c7796" poster="media/9_quiet_steps.jpg?v=038c68ee" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Quiet steps"></video><h3>Quiet steps</h3><p>Both robots walk at 0.1 m/s. The usual kind of walking policy, in its quietest setting, takes 160 steps per minute that land at 0.64 m/s, TurtleMimic 23 steps that land at 0.09 m/s.</p></article>
 </section>
 <div class="fig wide"><img src="media/poses.png?v=c87df605" width="2840" height="568" alt="Nine pictures of the simulated robot standing on one foot in the middle of different motions, among them dances, an injured walk, and watering plants." loading="lazy"></div>
 <p class="key">Nine other motions that the policy has never seen, each stopped by the knob with a foot in the air. The pictures show the end of a stop of 5 seconds.</p>
 
 <h2>How it works</h2>
 <p class="lead">We rebuild recorded motion for any tempo: the footsteps, arms and trunk stay, and the body moves to where it can balance. One policy is trained on recorded and rebuilt motion. While the robot moves, a knob goes through six rebuilt versions of a clip, or a planner makes new steps from a joystick.</p>
-<div class="fig"><img src="media/method.png?v=a50a4d80" width="2840" height="880" alt="Overview: recorded clips and tempo curves are rebuilt into balanced references, one policy is trained on both, and a knob or a joystick decides which reference comes next." loading="lazy"></div>
+<div class="fig"><img src="media/method.png?v=3135af3a" width="2840" height="825" alt="Overview: recorded clips and tempo curves are rebuilt into balanced references, one policy is trained on both, and a knob or a joystick decides which reference comes next." loading="lazy"></div>
 
 <h2>Results</h2>
 <p>Share of clean steps (%): the lifted foot never touches the floor, and the standing foot stays in its place. Tested on 71 walks from a data set that was not used for our training, in a second simulator. All controllers get the same rebuilt motion.</p>
 <div class="scroll"><table>
 <thead><tr><th>Tempo</th><th>SONIC</th><th>GMT</th><th>Ours, no slow motion in training</th><th>Ours, clips only slowed</th><th>TurtleMimic</th></tr></thead>
-<tbody><tr><td>Normal speed</td><td>89.7</td><td>81.7</td><td class=best>93.2</td><td>91.6</td><td>92.9</td></tr><tr><td>2&times; slower</td><td>64.3</td><td>45.5</td><td>88.7</td><td>93.1</td><td class=best>99.4</td></tr><tr><td>4&times; slower</td><td>19.2</td><td>13.6</td><td>80.9</td><td>93.7</td><td class=best>99.4</td></tr><tr><td>8&times; slower</td><td>2.4</td><td>0.8</td><td>77.6</td><td>88.1</td><td class=best>96.6</td></tr><tr><td>Rewind, 4&times; slower</td><td>11.9</td><td>11.8</td><td>60.0</td><td>82.4</td><td class=best>98.9</td></tr><tr><td>All mixed</td><td>59.7</td><td>44.3</td><td>87.6</td><td>92.4</td><td class=best>96.1</td></tr></tbody>
+<tbody><tr><td>Normal speed</td><td>89.7</td><td>81.7</td><td class=best>92.8</td><td>91.7</td><td>92.3</td></tr><tr><td>2&times; slower</td><td>64.3</td><td>45.5</td><td>83.7</td><td>91.5</td><td class=best>99.6</td></tr><tr><td>4&times; slower</td><td>19.2</td><td>13.6</td><td>75.5</td><td>92.1</td><td class=best>99.5</td></tr><tr><td>8&times; slower</td><td>2.4</td><td>0.8</td><td>68.5</td><td>89.4</td><td class=best>96.5</td></tr><tr><td>Rewind, 4&times; slower</td><td>11.9</td><td>11.8</td><td>60.9</td><td>83.1</td><td class=best>98.8</td></tr><tr><td>All mixed</td><td>59.7</td><td>44.3</td><td>83.9</td><td>91.5</td><td class=best>95.8</td></tr></tbody>
 </table></div>
-<p>Both parts are needed. On a recording that is only played slower, 3.5 % of the steps of TurtleMimic are clean at 4&times; slower. The rebuilt motion keeps the lifted foot in the air, even with a policy that we trained without slow motion, but that policy hops on the standing foot. With slow motion in the training, the robot stands still.</p>
+<p>Both parts are needed. On a recording that is only played slower, 4.0 % of the steps of TurtleMimic are clean at 4&times; slower. The rebuilt motion keeps the lifted foot in the air, even with a policy that we trained without slow motion, but that policy hops on the standing foot. With slow motion in the training, the robot stands still.</p>
 
 <h2>What it cannot do</h2>
-<p class="lead">These are simulations; tests on the real robot are the next step. A jump cannot be slowed down, because gravity decides how long it takes. Long steps get shorter in slow motion. And a pause is a motion that the robot has to balance, not an emergency stop.</p>
+<p class="lead">All numbers in the table come from simulation; trials on the real robot come next. In most of its slow steps, the raised foot still taps the floor for a moment. A jump cannot be slowed down, because gravity decides how long it takes. Long steps get shorter in slow motion. And a pause is a motion that the robot has to balance, not an emergency stop.</p>
 
 <h2>Cite</h2>
-<pre>@article{turtlemimic,
+<pre>@misc{turtlemimic,
   title  = {TurtleMimic: Play, Slow, Pause, and Rewind with One Whole-Body Humanoid Policy},
   author = {Kapalik Khanal and Fan Wu and Biswash Khatiwada and Stephen Afrifa and Ramesh Bahadur Bist},
-  journal = {arXiv preprint},
+  note   = {Project page, https://bae-air-lab.github.io/turtlemimic/},
   year   = {2026}
 }</pre>
 </main>
@@ -135,6 +159,11 @@ if (box && box.showModal) {
 if (!still && 'IntersectionObserver' in window) {
   const seen = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.pause(); else if (box && box.open) run.push(e.target); else e.target.play().catch(() => {}); }), {threshold: .35});
   document.querySelectorAll('video').forEach(x => seen.observe(x));
+  document.querySelectorAll('video.bare, video.dark').forEach(x => {      // the bar of the browser would cover the knob: these films show it only after a click, as long as they are stopped
+    const stop = () => { if (!x.controls) { x.controls = true; x.pause(); } };
+    x.controls = false; x.tabIndex = 0; x.title = 'Click to stop'; x.addEventListener('click', stop); x.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { if (!x.controls) e.preventDefault(); stop(); } });
+    x.addEventListener('play', () => setTimeout(() => { if (!x.paused && document.fullscreenElement !== x) x.controls = false; }, 2500));
+  });
 }
 if (location.protocol === 'file:' || /^(localhost|127[.])/.test(location.hostname)) {      // only on the computer where the page is made: load again when it has changed
   let keep = {}; try { keep = sessionStorage; } catch (e) {}
@@ -142,7 +171,7 @@ if (location.protocol === 'file:' || /^(localhost|127[.])/.test(location.hostnam
   const look = () => {
     if (box && box.open) return;      // not while somebody drives the robot
     const s = document.createElement('script'); s.src = 'version.js?' + Date.now(); s.onerror = () => s.remove();
-    s.onload = () => { s.remove(); if (!window.site) return; if (site.stamp !== 'ba32952454' && keep.last !== site.stamp) { try { keep.setItem('y', scrollY); keep.setItem('last', site.stamp); location.reload(); } catch (e) {} } const b = document.getElementById('status'); if (b) b.textContent = site.status ? ' ' + site.status : ''; };
+    s.onload = () => { s.remove(); if (!window.site) return; if (site.stamp !== 'b89957e50f' && keep.last !== site.stamp) { try { keep.setItem('y', scrollY); keep.setItem('last', site.stamp); location.reload(); } catch (e) {} } const b = document.getElementById('status'); if (b) b.textContent = site.status ? ' ' + site.status : ''; };
     document.head.append(s);
   };
   look(); setInterval(look, 10000);
