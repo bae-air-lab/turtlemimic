@@ -16,7 +16,11 @@ Department of Biological and Agricultural Engineering, North Carolina State Univ
 Humanoid robots can now imitate a wide range of human motion, but usually at or near the speed at which it was recorded. TurtleMimic is one
 whole-body policy for the Unitree G1 with a *tempo knob*, like the controls of a video player: it plays a motion, slows it down up to
 8 times, stops in the middle of a step, and runs it backwards. The knob can be turned at any moment, for recorded motions and for walking by joystick.
-The numbers below are from simulation. The project page also shows the first films of the real robot, side by side with the same motion in simulation.
+The project page also shows the real robot: walking at four speeds, pausing in the middle of a step, going backwards, and next to a policy that never trained on slow motion.
+
+[![The real robot at normal speed and 2x, 4x and 8x slower, side by side in real time](docs/media/real_four_speeds.jpg)](https://bae-air-lab.github.io/turtlemimic/#robot)
+
+The numbers below are from simulation.
 
 ## Code
 
