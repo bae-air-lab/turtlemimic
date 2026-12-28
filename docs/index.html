@@ -65,12 +65,20 @@ footer{margin-top:80px;padding-top:24px;padding-bottom:60px;border-top:1px solid
 <p class="lead">TurtleMimic plays a motion at normal speed, up to 8&times; slower, holds it in the middle of a step, and runs it backwards. The tempo can change at any moment.</p>
 
 <h2 id="robot">On the real robot</h2>
-<p class="lead">The policy learns only in simulation and then steers a Unitree G1 without any further training. In these films, the robot and the simulation start every scene in the same place and get the same motion and the same turns of the knob. The simulation is MuJoCo, seen from where the real camera stood. Nothing corrects it during a scene, and the two robots never drift more than about 15 cm apart.</p>
-<video class=bare src="media/real_walk.mp4?v=5a15ac61" poster="media/real_walk.jpg?v=c632575d" width="1920" height="1258" muted loop playsinline controls preload="none" aria-label="The real robot and its simulation walk at normal speed, two, four and eight times slower, stop in the middle of a step, and walk backwards in time"></video>
-<p class="key">Walking by joystick, in real time: normal speed, then the robot moves 2&times;, 4&times; and 8&times; slower, stops in the middle of a step, and goes backwards. It stands on its own; the cable only carries data.</p>
+<p class="lead">The policy learns only in simulation and then steers a Unitree G1 without any further training. In these films, the robot and the simulation get the same motion and the same turns of the knob. The simulation is MuJoCo, seen from where the real camera was. Nothing corrects it during a scene.</p>
+<video class=bare src="media/real_walk_one_take.mp4?v=5e48fe63" poster="media/real_walk_one_take.jpg?v=0b2f849c" width="1920" height="1462" muted loop playsinline controls preload="none" aria-label="The real robot and its simulation walk at normal speed, then two, four and eight times slower, and at normal speed again"></video>
+<p class="key">Walking by joystick, one take in real time: normal speed, then the robot moves 2&times;, 4&times; and 8&times; slower, then normal speed again. In all ten slow steps of this take, the raised foot stays in the air. The robot stands on its own; the cable only carries data.</p>
 <div class="gap"><video class=bare src="media/real_squat.mp4?v=356dcd77" poster="media/real_squat.jpg?v=03271631" width="1920" height="1258" muted loop playsinline controls preload="none" aria-label="The real robot and its simulation squat and lean forward"></video></div>
-<p class="key">The same policy squats and leans forward, also by joystick.</p>
-<h3 class="gap big">One dance, six short films</h3>
+<p class="key">The robot also squats and leans forward by joystick. This film is from the first day.</p>
+<h3 class="gap big">Salsa, four short films</h3>
+<p>A recorded salsa on the real robot, in real time. Only the robot slows down.</p>
+<div class="two">
+<article><video class=bare src="media/salsa_play.mp4?v=4d00708c" poster="media/salsa_play.jpg?v=eef6ca64" width="1280" height="966" muted loop playsinline controls preload="none" aria-label="Normal speed: the real robot and its simulation dance salsa"></video><h3>Normal speed</h3><p>The salsa as it was recorded.</p></article>
+<article><video class=bare src="media/salsa_one_take.mp4?v=2f621950" poster="media/salsa_one_take.jpg?v=662deb25" width="1280" height="966" muted loop playsinline controls preload="none" aria-label="Four turns of the knob: the real robot and its simulation dance salsa"></video><h3>Four turns of the knob</h3><p>The whole salsa in one take: 2&times; slower, normal, 4&times; slower, normal.</p></article>
+<article><video class=bare src="media/salsa_slow.mp4?v=4f01b56b" poster="media/salsa_slow.jpg?v=1945beb1" width="1280" height="966" muted loop playsinline controls preload="none" aria-label="Slower and slower: the real robot and its simulation dance salsa"></video><h3>Slower and slower</h3><p>Normal speed, then 2&times; and 4&times; slower, and a short stop.</p></article>
+<article><video class=bare src="media/salsa_rewind.mp4?v=53b19c2a" poster="media/salsa_rewind.jpg?v=e760f0ad" width="1280" height="966" muted loop playsinline controls preload="none" aria-label="Backwards: the real robot and its simulation dance salsa"></video><h3>Backwards</h3><p>The robot dances the whole salsa backwards, 2&times; slower.</p></article>
+</div>
+<h3 class="gap big">Another dance, six short films</h3>
 <p>The robot dances a recorded motion while somebody turns the knob. All six films run in real time; only the robot slows down.</p>
 <div class="two">
 <article><video class=bare src="media/dance_play.mp4?v=c407df18" poster="media/dance_play.jpg?v=192c0e26" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Normal speed: the real robot and its simulation dance"></video><h3>Normal speed</h3><p>The dance as it was recorded.</p></article>
@@ -80,7 +88,7 @@ footer{margin-top:80px;padding-top:24px;padding-bottom:60px;border-top:1px solid
 <article><video class=bare src="media/dance_one_foot.mp4?v=76a58002" poster="media/dance_one_foot.jpg?v=3839a57d" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Backwards, 8× slower: the real robot and its simulation dance"></video><h3>Backwards, 8&times; slower</h3><p>The leg swings out and comes back in slow motion.</p></article>
 <article><video class=bare src="media/dance_one_take.mp4?v=e6ed8f58" poster="media/dance_one_take.jpg?v=aa9555c9" width="1280" height="860" muted loop playsinline controls preload="none" aria-label="Rewind, play, pause: the real robot and its simulation dance"></video><h3>Rewind, play, pause</h3><p>Three settings of the knob in one take.</p></article>
 </div>
-<p class="gap">On its first day, the robot ran for 54 minutes with our policies and never fell. Slow motion is harder for it than for the simulation: in most slow steps, the raised foot still taps the floor for a moment. The policy in these films was trained like the one in the table below, only with more friction in the joints.</p>
+<p class="gap">In its first two days, the robot ran for 90 minutes with our policies and never fell. Slow motion is harder for it than for the simulation: in the dances, the raised foot still taps the floor in many slow steps. The policy of the walking film is newer. In its training, the gears of the simulated robot stick like real ones, and that removed most of the taps.</p>
 
 <h2 id="yourself">Try it yourself</h2>
 <p class="lead">The simulated robot also runs here, in your browser. Walk, squat and lean with the keyboard or with the buttons on the screen. Then slow it down, stop it in the middle of a step, rewind, and replay everything you did.</p>
@@ -123,7 +131,7 @@ footer{margin-top:80px;padding-top:24px;padding-bottom:60px;border-top:1px solid
 <p>Both parts are needed. On a recording that is only played slower, 4.0 % of the steps of TurtleMimic are clean at 4&times; slower. The rebuilt motion keeps the lifted foot in the air, even with a policy that we trained without slow motion, but that policy hops on the standing foot. With slow motion in the training, the robot stands still.</p>
 
 <h2>What it cannot do</h2>
-<p class="lead">All numbers in the table come from simulation; trials on the real robot come next. In most of its slow steps, the raised foot still taps the floor for a moment. A jump cannot be slowed down, because gravity decides how long it takes. Long steps get shorter in slow motion. And a pause is a motion that the robot has to balance, not an emergency stop.</p>
+<p class="lead">All numbers in the table come from simulation; trials on the real robot come next. On the real robot, a stop of several seconds on one foot still ends with a tap of the raised foot. A jump cannot be slowed down, because gravity decides how long it takes. Long steps get shorter in slow motion. And a pause is a motion that the robot has to balance, not an emergency stop.</p>
 
 <h2>Cite</h2>
 <pre>@misc{turtlemimic,
@@ -171,7 +179,7 @@ if (location.protocol === 'file:' || /^(localhost|127[.])/.test(location.hostnam
   const look = () => {
     if (box && box.open) return;      // not while somebody drives the robot
     const s = document.createElement('script'); s.src = 'version.js?' + Date.now(); s.onerror = () => s.remove();
-    s.onload = () => { s.remove(); if (!window.site) return; if (site.stamp !== '599cddd4aa' && keep.last !== site.stamp) { try { keep.setItem('y', scrollY); keep.setItem('last', site.stamp); location.reload(); } catch (e) {} } const b = document.getElementById('status'); if (b) b.textContent = site.status ? ' ' + site.status : ''; };
+    s.onload = () => { s.remove(); if (!window.site) return; if (site.stamp !== '04041e0ce7' && keep.last !== site.stamp) { try { keep.setItem('y', scrollY); keep.setItem('last', site.stamp); location.reload(); } catch (e) {} } const b = document.getElementById('status'); if (b) b.textContent = site.status ? ' ' + site.status : ''; };
     document.head.append(s);
   };
   look(); setInterval(look, 10000);
