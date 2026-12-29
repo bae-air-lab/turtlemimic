@@ -17,10 +17,11 @@ Humanoid robots can now imitate a wide range of human motion, but usually at or 
 whole-body policy for the Unitree G1 with a *tempo knob*, like the controls of a video player: it plays a motion, slows it down up to
 8 times, stops in the middle of a step, and runs it backwards. The knob can be turned at any moment, for recorded motions and for walking by joystick.
 The project page also shows the real robot: walking at four speeds, pausing in the middle of a step, going backwards, and next to a policy that never trained on slow motion.
+Steered by joystick, 98 % of its steps are clean at 4x slower and 97 % at 8x slower, against 81 % and 57 % for that other policy. In 105 minutes of tests, the robot never fell.
 
 [![The real robot at normal speed and 2x, 4x and 8x slower, side by side in real time](docs/media/real_four_speeds.jpg)](https://bae-air-lab.github.io/turtlemimic/#robot)
 
-The numbers below are from simulation.
+The tables below are from simulation.
 
 ## Code
 
@@ -34,20 +35,20 @@ Clean steps on 71 walks that no training of ours has used (%). A step is clean i
 
 |  | SONIC | GMT | Ours, trained without slow motion | Ours, trained on clips that are only played slower | **TurtleMimic** |
 |---|---:|---:|---:|---:|---:|
-| Normal speed | 89.7 | 81.7 | **92.8** | 91.7 | 92.3 |
-| 2x slower | 64.3 | 45.5 | 83.7 | 91.5 | **99.6** |
-| 4x slower | 19.2 | 13.6 | 75.5 | 92.1 | **99.5** |
-| 8x slower | 2.4 | 0.8 | 68.5 | 89.4 | **96.5** |
-| Backwards, 4x slower | 11.9 | 11.8 | 60.9 | 83.1 | **98.8** |
-| 4x slower, recording only played slower | 1.9 | 0.8 | 3.6 | **22.1** | 4.0 |
+| Normal speed | 89.7 | 81.7 | **95.3** | 94.6 | 94.8 |
+| 2x slower | 64.3 | 45.5 | 81.1 | 86.1 | **98.9** |
+| 4x slower | 19.2 | 13.6 | 88.9 | 93.4 | **99.9** |
+| 8x slower | 2.4 | 0.8 | 86.2 | 88.5 | **99.1** |
+| Backwards, 4x slower | 11.9 | 11.8 | 84.5 | 83.9 | **99.2** |
+| 4x slower, recording only played slower | 1.9 | 0.8 | 9.1 | **54.1** | 11.4 |
 
 Stops in the middle of a step in which the robot stands still on one foot from beginning to end (%):
 
 |  | SONIC | GMT | Ours, trained without slow motion | Ours, trained on clips that are only played slower | **TurtleMimic** |
 |---|---:|---:|---:|---:|---:|
-| one minute, after 4x slow motion | 0.0 | 0.0 | 56.6 | 90.4 | **100.0** |
-| 5 s, at a random moment of a walk at normal speed | 0.0 | 0.0 | 41.1 | 78.1 | **93.9** |
-| 5 s, in unseen motions of all kinds | 0.0 | 0.0 | 57.7 | 84.7 | **93.7** |
+| one minute, after 4x slow motion | 0.0 | 0.0 | 81.8 | 95.5 | **97.0** |
+| 5 s, at a random moment of a walk at normal speed | 0.0 | 0.0 | 75.2 | 87.6 | **97.8** |
+| 5 s, in unseen motions of all kinds | 0.0 | 0.0 | 73.0 | 83.8 | **100.0** |
 
 All references are rebuilt by our tempo retargeting, except in the last row of the first table. Tests in MuJoCo on the CPU, a second simulator that the training does not use. SONIC and GMT are the released policies.
 <!-- end of results -->
