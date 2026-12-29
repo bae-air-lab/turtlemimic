@@ -35,22 +35,22 @@ Clean steps on 71 walks that no training of ours has used (%). A step is clean i
 
 |  | SONIC | GMT | Ours, trained without slow motion | Ours, trained on clips that are only played slower | **TurtleMimic** |
 |---|---:|---:|---:|---:|---:|
-| Normal speed | 89.7 | 81.7 | **95.3** | 94.6 | 94.8 |
-| 2x slower | 64.3 | 45.5 | 81.1 | 86.1 | **98.9** |
-| 4x slower | 19.2 | 13.6 | 88.9 | 93.4 | **99.9** |
-| 8x slower | 2.4 | 0.8 | 86.2 | 88.5 | **99.1** |
-| Backwards, 4x slower | 11.9 | 11.8 | 84.5 | 83.9 | **99.2** |
-| 4x slower, recording only played slower | 1.9 | 0.8 | 9.1 | **54.1** | 11.4 |
+| Normal speed | 89.7 | 81.7 | **94.8** | **94.8** | 94.6 |
+| 2x slower | 64.3 | 45.5 | 79.1 | 84.9 | **99.3** |
+| 4x slower | 19.2 | 13.6 | 86.3 | 91.8 | **99.7** |
+| 8x slower | 2.4 | 0.8 | 84.2 | 90.4 | **98.8** |
+| Backwards, 4x slower | 11.9 | 11.8 | 77.9 | 87.6 | **99.0** |
+| 4x slower, recording only played slower | 1.9 | 0.8 | 8.2 | **53.2** | 9.5 |
 
 Stops in the middle of a step in which the robot stands still on one foot from beginning to end (%):
 
 |  | SONIC | GMT | Ours, trained without slow motion | Ours, trained on clips that are only played slower | **TurtleMimic** |
 |---|---:|---:|---:|---:|---:|
-| one minute, after 4x slow motion | 0.0 | 0.0 | 81.8 | 95.5 | **97.0** |
-| 5 s, at a random moment of a walk at normal speed | 0.0 | 0.0 | 75.2 | 87.6 | **97.8** |
-| 5 s, in unseen motions of all kinds | 0.0 | 0.0 | 73.0 | 83.8 | **100.0** |
+| one minute, after 4x slow motion | 0.0 | 0.0 | 82.8 | 96.0 | **98.0** |
+| 5 s, at a random moment of a walk at normal speed | 0.0 | 0.0 | 75.7 | 88.3 | **97.1** |
+| 5 s, in unseen motions of all kinds | 0.0 | 0.0 | 67.6 | 86.5 | **97.3** |
 
-All references are rebuilt by our tempo retargeting, except in the last row of the first table. Tests in MuJoCo on the CPU, a second simulator that the training does not use. SONIC and GMT are the released policies.
+All references are rebuilt by our tempo retargeting, except in the last row of the first table. Tests in MuJoCo on the CPU, a second simulator that the training does not use. SONIC and GMT are the released policies. We trained each of our three policies three times and show the mean.
 <!-- end of results -->
 
 ## Credits
